@@ -4,36 +4,88 @@
   box-sizing: border-box;
 }
 
+:root {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen,
+    Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif;
+
+  font-size: 18px;
+}
+
+body {
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+
+  header {
+    padding: 8px;
+    background-color: #222;
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    font-size: 0.8rem;
+
+    a {
+      color: white;
+      text-decoration: none;
+      font-size: 0.6rem;
+      background-color: #444;
+      padding: 8px 12px;
+      border-radius: 4px;
+
+      &.active {
+        background-color: #666;
+      }
+
+      &:hover {
+        background-color: #555;
+      }
+    }
+  }
+
+  main {
+    flex: 1;
+    display: flex;
+    place-items: center;
+    place-content: center;
+    overflow: auto;
+  }
+}
+
 #container {
+  aspect-ratio: 1 / 1;
   width: 400px;
-  height: 400px;
+  padding: 16px;
   display: flex;
   justify-content: center;
   align-items: center;
-  background-color: cadetblue;
-  gap: 12px;
+  background-color: darkgrey;
 }
 
-button {
-  padding: 12px 24px;
-  background-color: #f0f0f0;
-  border: none;
-  border-radius: 4px;
-  cursor: pointer;
+.box {
+  aspect-ratio: 1 / 1;
+  width: 200px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  color: white;
+  border: 4px solid black;
+  background-color: attr(data-color type(<color>));
+  user-select: none;
 
   &:hover {
-    background-color: #e0e0e0;
-  }
-
-  &:active {
-    background-color: #d0d0d0;
+    cursor: pointer;
+    opacity: 0.5;
   }
 }
 
 #box {
   width: 100px;
   height: 100px;
-  background-color: #f0f0f0;
+  background-color: coral;
   border-radius: 4px;
   cursor: pointer;
 }
@@ -56,4 +108,26 @@ button {
   & li:hover {
     background: #f0f0f0;
   }
+}
+
+#event-output {
+  display: flex;
+  gap: 8px;
+
+  ul {
+    font-size: 1.3rem;
+    list-style: none;
+    padding: 8px;
+    border: 1px solid #ccc;
+    width: 300px;
+
+    var {
+      font-weight: bold;
+      font-style: normal;
+    }
+  }
+}
+
+canvas {
+  aspect-ratio: auto;
 }

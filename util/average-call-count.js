@@ -1,17 +1,21 @@
 import { debounce } from "./debounce.js";
 import { round } from "./round.js";
 
-export function averageCallCount(delay) {
+export function makeAverageCallCountCallback(delay = 1) {
   let count = 0;
   let startTime = null;
   let endTime = null;
 
-  const log = debounce((...args) => {
+  const log = debounce(() => {
     const elapsedTime = endTime - startTime;
     if (elapsedTime === 0) {
       return;
     }
-    console.log(`${round(count / (elapsedTime / 1000))} calls per second`);
+    console.log(
+      `${round(
+        count / (elapsedTime / 1000)
+      )} calls per second`
+    );
     count = 0;
     startTime = null;
     endTime = null;
@@ -22,6 +26,6 @@ export function averageCallCount(delay) {
     count++;
     endTime = Date.now();
     log();
-    callback && callback();
+    callback?.();
   };
 }

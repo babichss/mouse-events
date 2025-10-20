@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pointer Events</title>
+    <script type="module" src="03.js"></script>
+    <link rel="stylesheet" href="../style.css" />
+  </head>
+
+  <body>
+    <header>
+      <h1>Pointer Events</h1>
+      <nav>
+        <a href="../01-click/">01. click</a>
+        <a href="../02-mousemove/">02. mousemove</a>
+        <a href="../03-mouseover/">03. mouseover</a>
+        <a href="../04-contextmenu/">04. contextmenu</a>
+        <a href="../05-wheel/">05. wheel</a>
+        <a href="../06-pointerevents/" class="active">06. pointer events</a>
+        <a href="../07-canvas-demo/">07. canvas demo</a>
+      </nav>
+    </header>
+    <main>
+      <output id="event-output">
+        <ul>
+          <li>Pointer Enter: <var id="pointerenter">0</var></li>
+          <li>Pointer Leave: <var id="pointerleave">0</var></li>
+          <li>Pointer Down: <var id="pointerdown">0</var></li>
+          <li>Pointer Up: <var id="pointerup">0</var></li>
+          <li>Pointer Move: <var id="pointermove">0</var></li>
+        </ul>
+        <div class="box"></div>
+        <ul>
+          <li>Mouse Enter: <var id="mouseenter">0</var></li>
+          <li>Mouse Leave: <var id="mouseleave">0</var></li>
+          <li>Mouse Down: <var id="mousedown">0</var></li>
+          <li>Mouse Up: <var id="mouseup">0</var></li>
+          <li>Mouse Move: <var id="mousemove">0</var></li>
+        </ul>
+      </output>
+    </main>
+  </body>
+</html>

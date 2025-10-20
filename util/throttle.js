@@ -1,4 +1,4 @@
-export function throttle(fn, delay = 100) {
+export default function throttle(fn, delay = 100) {
   let lastTime = 0;
   if (delay === 0) {
     return fn;
